@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja 7 São Domingos | Presentes, Acessórios &amp; Artesanato</title>
+  <meta name="description" content="Loja 7 São Domingos — Bijuterias, acessórios, presentes criativos, suvenires e artesanato no Centro de São Domingos - SC." />
+
+  <!-- Google Fonts: Sora & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: {
+              DEFAULT: '#FBFBFD',
+              card: '#FFFFFF',
+              border: '#E6E8F0',
+              soft: '#F3F4F9',
+            },
+            indigoDeep: {
+              DEFAULT: '#1E1B4B',
+              dark: '#141236',
+              muted: '#5B5D73',
+              soft: 'rgba(30, 27, 75, 0.08)',
+            },
+            coral: {
+              DEFAULT: '#F43F5E',
+              dark: '#E11D48',
+              soft: 'rgba(244, 63, 94, 0.10)',
+            },
+            amberGold: {
+              DEFAULT: '#D97706',
+              dark: '#B45309',
+              soft: 'rgba(217, 119, 6, 0.12)',
+            }
+          },
+          fontFamily: {
+            display: ['"Sora"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 45px -20px rgba(30, 27, 75, 0.12)',
+            indigoGlow: '0 26px 56px -18px rgba(30, 27, 75, 0.34)',
+            coralGlow: '0 14px 28px -10px rgba(244, 63, 94, 0.38)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FBFBFD;
+      color: #1E1B4B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Sora', system-ui, sans-serif;
+    }
+
+    .hero-bg {
+      background-color: #FBFBFD;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(244, 63, 94, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 12% 82%, rgba(217, 119, 6, 0.08) 0%, transparent 44%);
+    }
+
+    .card-hover {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 63, 94, 0.45);
+      box-shadow: 0 24px 44px -20px rgba(30, 27, 75, 0.14);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-coral selection:text-white">
+
+  <!-- ==================== 1. HEADER FIXO COM GLASSMORPHISM ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-canvas-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Emblema Exclusivo L7 em SVG (badge geométrico arredondado/losango) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-indigoDeep flex items-center justify-center border border-coral/40 shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-8 h-8" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="22" y="5" width="24" height="24" rx="5" transform="rotate(45 22 5)" stroke="#F43F5E" stroke-width="1.8" opacity="0.9" />
+            <circle cx="22" cy="7" r="1.8" fill="#D97706" />
+            <text x="22" y="26.8" text-anchor="middle" fill="#FBFBFD" font-family="Sora, system-ui, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.3">L7</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-lg sm:text-xl font-extrabold tracking-tight text-indigoDeep leading-none">
+            Loja 7 São Domingos
+          </span>
+          <span class="block text-[10px] tracking-[0.2em] text-indigoDeep-muted uppercase mt-1 font-semibold">
+            Centro • São Domingos - SC
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-indigoDeep-muted">
+        <a href="#colecao" class="hover:text-coral transition-colors">Coleção</a>
+        <a href="#diferenciais" class="hover:text-coral transition-colors">Diferenciais</a>
+        <a href="#localizacao" class="hover:text-coral transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Colar Dourado Minimalista')" class="hidden sm:inline-flex items-center gap-2 bg-coral hover:bg-coral-dark text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-coralGlow cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-200"></span>
+          Reservar Item
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl border border-canvas-border bg-white text-indigoDeep hover:border-coral transition cursor-pointer">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-canvas-border px-6 py-5 space-y-2 text-sm shadow-soft">
+      <a href="#colecao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-indigoDeep hover:bg-coral-soft hover:text-coral transition">Coleção</a>
+      <a href="#diferenciais" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-indigoDeep hover:bg-coral-soft hover:text-coral transition">Diferenciais</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-indigoDeep hover:bg-coral-soft hover:text-coral transition">Localização</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct mt-2 block text-center py-3 px-4 rounded-full bg-coral text-white font-semibold">
+        WhatsApp (49) 99123-4567
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-canvas-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-canvas-border text-coral text-xs font-bold tracking-[0.14em] uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+            Presentes, Acessórios &amp; Artesanato
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.09] tracking-tight text-indigoDeep">
+            Detalhes que encantam e <span class="text-coral">presentes</span> para cada momento.
+          </h1>
+
+          <p class="text-indigoDeep-muted text-base sm:text-lg max-w-xl leading-relaxed">
+            Descubra bijuterias modernas, acessórios selecionados, suvenires, lembrancinhas e artesanato com estilo na <strong class="text-indigoDeep font-semibold">Loja 7 São Domingos</strong>.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#colecao" class="bg-indigoDeep hover:bg-indigoDeep-dark text-white font-semibold px-7 py-4 rounded-full transition shadow-indigoGlow">
+              Ver Coleção
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct px-7 py-4 rounded-full border border-coral/40 bg-white hover:border-coral text-indigoDeep font-semibold transition flex items-center gap-2.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-coral"></span>
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Institucional Limpo (Apenas Endereço, CNPJ e WhatsApp) -->
+        <div class="lg:col-span-5">
+          <div class="bg-indigoDeep text-canvas rounded-[2rem] p-7 sm:p-9 shadow-indigoGlow relative overflow-hidden">
+            <div class="absolute -top-20 -right-16 w-52 h-52 bg-coral/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-amberGold/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center border border-white/15 rounded-2xl p-6 sm:p-7 bg-white/5">
+              <div class="w-16 h-16 rounded-2xl bg-indigoDeep-dark border border-coral/50 flex items-center justify-center mb-4">
+                <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                  <rect x="22" y="5" width="24" height="24" rx="5" transform="rotate(45 22 5)" stroke="#F43F5E" stroke-width="1.8" opacity="0.9" />
+                  <circle cx="22" cy="7" r="1.8" fill="#D97706" />
+                  <text x="22" y="26.8" text-anchor="middle" fill="#FBFBFD" font-family="Sora, system-ui, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.3">L7</text>
+                </svg>
+              </div>
+
+              <h2 class="font-display text-2xl font-bold text-white tracking-tight">Loja 7 São Domingos</h2>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300 mt-1">Variedades &amp; Presentes</p>
+
+              <div class="w-full h-px bg-white/15 my-5"></div>
+
+              <div class="w-full space-y-3 text-left text-sm">
+                <div class="flex justify-between gap-3">
+                  <span class="text-canvas/70 shrink-0">Endereço</span>
+                  <span class="text-white font-semibold text-right text-xs leading-snug">Rua Benjamin Constant, 1043 — Centro<br />São Domingos - SC, CEP 89835-000</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-canvas/70">WhatsApp</span>
+                  <span class="text-amber-300 font-bold">(49) 99123-4567</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-canvas/70">CNPJ</span>
+                  <span class="text-white font-mono text-xs sm:text-sm font-semibold">62.948.699/0001-73</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-4 flex items-center justify-end px-1">
+              <button onclick="openOrderModal('Colar Dourado Minimalista')" class="text-xs text-amber-300 hover:text-white font-semibold transition cursor-pointer">
+                Reservar item agora &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. POR QUE ESCOLHER A LOJA 7 (4 PILARES) ==================== -->
+  <section id="diferenciais" class="py-20 lg:py-24 bg-white border-b border-canvas-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Nossos Diferenciais</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-indigoDeep mt-2">
+          Por que escolher a Loja 7?
+        </h2>
+        <p class="text-indigoDeep-muted text-sm sm:text-base mt-3 leading-relaxed">
+          Uma curadoria criativa pensada para você se presentear ou surpreender quem ama.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-canvas border border-canvas-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-coral-soft text-coral flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigoDeep">Variedade Atualizada</h3>
+          <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+            Novidades frequentes em bijuterias, acessórios, utilidades criativas e itens sazonais.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-canvas border border-canvas-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-amberGold-soft text-amberGold-dark flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigoDeep">Presentes Criativos</h3>
+          <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+            Opções charmosas e cheias de personalidade para aniversários, datas especiais e mimos.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-canvas border border-canvas-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-indigoDeep-soft text-indigoDeep flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigoDeep">Atendimento Próximo</h3>
+          <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+            Apoio atencioso para escolher o presente ideal, tanto na loja quanto pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-canvas border border-canvas-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-coral-soft text-coral flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 014 10V5a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-indigoDeep">Ótimo Custo-Benefício</h3>
+          <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+            Peças bonitas e versáteis com preços acessíveis para todas as ocasiões.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CATÁLOGO FILTRÁVEL EM TEMPO REAL ==================== -->
+  <section id="colecao" class="py-20 lg:py-24 border-b border-canvas-border bg-canvas-soft/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Nossa Vitrine</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-indigoDeep mt-2">
+          Coleção Loja 7
+        </h2>
+        <p class="text-indigoDeep-muted text-sm sm:text-base mt-3">
+          Filtre por categoria e clique em qualquer peça para gerar seu protocolo <span class="font-mono font-semibold text-indigoDeep">L7-XXXX</span> e reservar pelo WhatsApp.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-canvas-border shadow-sm">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigoDeep text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="bijuterias" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-indigoDeep-muted hover:text-coral transition cursor-pointer">
+            Bijuterias &amp; Acessórios
+          </button>
+          <button data-filter="presentes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-indigoDeep-muted hover:text-coral transition cursor-pointer">
+            Presentes &amp; Suvenires
+          </button>
+          <button data-filter="artesanato" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-indigoDeep-muted hover:text-coral transition cursor-pointer">
+            Artesanato &amp; Décor
+          </button>
+          <button data-filter="kits" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-indigoDeep-muted hover:text-coral transition cursor-pointer">
+            Kits &amp; Lembrancinhas
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 8 Produtos -->
+      <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="bijuterias" onclick="openOrderModal('Colar Dourado Minimalista')" class="catalog-card reveal bg-white border border-coral/40 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-coral text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Pedido
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-coral font-bold">Bijuterias &amp; Acessórios</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Colar Dourado Minimalista</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Corrente delicada com acabamento dourado versátil para compor looks do dia a dia ou festas.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-coral-soft text-coral font-bold text-xs">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="kits" onclick="openOrderModal('Kit Presente Bem-Estar')" class="catalog-card reveal bg-white border border-amberGold/45 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-amberGold text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Destaque
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberGold-dark font-bold">Kits &amp; Lembrancinhas</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Kit Presente Bem-Estar</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Embalagem especial com itens perfumados e mimos pensados para momentos de autocuidado.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-amberGold-soft text-amberGold-dark font-bold text-xs">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="bijuterias" onclick="openOrderModal('Brincos Argola Resinada')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-coral font-bold">Bijuterias &amp; Acessórios</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Brincos Argola Resinada</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Leves, confortáveis e com cores modernas que trazem destaque imediato ao visual.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="artesanato" onclick="openOrderModal('Vela Aromática Artesanal')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberGold-dark font-bold">Artesanato &amp; Décor</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Vela Aromática Artesanal</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Perfume suave e frasco decorativo para deixar qualquer ambiente mais acolhedor.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="bijuterias" onclick="openOrderModal('Pulseira Elo Coração')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-coral font-bold">Bijuterias &amp; Acessórios</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Pulseira Elo Coração</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Design romântico e delicado, ótima opção para usar no dia a dia ou presentear.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="presentes" onclick="openOrderModal('Caneca Decorativa Criativa')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-coral font-bold">Presentes &amp; Suvenires</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Caneca Decorativa Criativa</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Estampas alegres e acabamento brilhante para deixar o café ou chá ainda mais especial.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article data-category="kits" onclick="openOrderModal('Cesta Lembrança Especial')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amberGold-dark font-bold">Kits &amp; Lembrancinhas</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Cesta Lembrança Especial</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Combinação personalizada de presentes e mimos pronta para encantar em qualquer data.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article data-category="presentes" onclick="openOrderModal('Porta-Joias Portátil')" class="catalog-card reveal bg-white border border-canvas-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-coral font-bold">Presentes &amp; Suvenires</span>
+            <h3 class="font-display text-lg font-bold text-indigoDeep mt-2">Porta-Joias Portátil</h3>
+            <p class="text-sm text-indigoDeep-muted mt-2 leading-relaxed">
+              Compacto e funcional com divisórias macias para organizar anéis, brincos e colares.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-canvas-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-canvas hover:bg-coral-soft text-indigoDeep font-bold text-xs transition">
+              Reservar Item &rarr;
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LOCALIZAÇÃO E CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24 bg-white border-b border-canvas-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-coral">Localização &amp; Contato</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-indigoDeep leading-tight">
+            Visite a Loja 7 São Domingos
+          </h2>
+          <p class="text-indigoDeep-muted text-sm sm:text-base leading-relaxed">
+            Reserve seus itens pelo WhatsApp para retirar com praticidade ou trace sua rota diretamente no Google Maps.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-indigoDeep hover:bg-indigoDeep-dark text-white font-semibold px-6 py-3.5 rounded-full transition shadow-soft">
+              <span>Ver no Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+              </svg>
+            </a>
+            <button onclick="openOrderModal('Colar Dourado Minimalista')" class="px-6 py-3.5 rounded-full border border-coral bg-coral-soft hover:bg-coral text-coral hover:text-white font-semibold transition cursor-pointer">
+              Reservar Item
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4 reveal">
+          <div class="p-6 rounded-2xl bg-canvas border border-canvas-border">
+            <p class="text-xs uppercase tracking-wider text-coral font-bold">Endereço</p>
+            <p class="font-display text-sm font-bold text-indigoDeep mt-1.5 leading-snug">Rua Benjamin Constant, 1043 — Centro</p>
+            <p class="text-xs text-indigoDeep-muted mt-1">São Domingos - SC, CEP 89835-000</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-canvas border border-canvas-border">
+            <p class="text-xs uppercase tracking-wider text-coral font-bold">WhatsApp</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct font-display text-base sm:text-lg font-bold text-coral hover:underline mt-1.5 block">
+              (49) 99123-4567
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-canvas border border-canvas-border">
+            <p class="text-xs uppercase tracking-wider text-coral font-bold">CNPJ</p>
+            <p class="font-mono text-xs sm:text-sm font-bold text-indigoDeep mt-2">62.948.699/0001-73</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RODAPÉ CORPORATIVO LIMPO ==================== -->
+  <footer class="bg-indigoDeep text-canvas/80 py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigoDeep-dark border border-coral/50 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <rect x="22" y="5" width="24" height="24" rx="5" transform="rotate(45 22 5)" stroke="#F43F5E" stroke-width="1.8" opacity="0.9" />
+              <circle cx="22" cy="7" r="1.8" fill="#D97706" />
+              <text x="22" y="26.8" text-anchor="middle" fill="#FBFBFD" font-family="Sora, system-ui, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.3">L7</text>
+            </svg>
+          </div>
+          <span class="font-display text-lg font-bold text-white tracking-tight">Loja 7 São Domingos</span>
+        </div>
+        <div class="flex flex-wrap gap-6 font-semibold text-white">
+          <a href="#colecao" class="hover:text-amber-300 transition">Coleção</a>
+          <a href="#diferenciais" class="hover:text-amber-300 transition">Diferenciais</a>
+          <a href="#localizacao" class="hover:text-amber-300 transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-canvas/90">
+          <strong class="text-white">LTA Comércio LTDA</strong> • CNPJ: 62.948.699/0001-73 • Rua Benjamin Constant, 1043 — Centro, São Domingos - SC, CEP 89835-000 • WhatsApp: (49) 99123-4567
+        </p>
+        <p class="text-canvas/65">
+          &copy; <span id="currentYear"></span> Loja 7 São Domingos. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. MODAL INTERATIVO DE RESERVA / PEDIDO ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigoDeep/70 backdrop-blur-sm p-4">
+    <div class="bg-white border border-canvas-border rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-indigoDeep-muted hover:text-indigoDeep p-1.5 rounded-xl hover:bg-canvas transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.2em] text-coral font-bold">Reserva Rápida</span>
+      <h3 class="font-display text-2xl font-bold text-indigoDeep mt-1">Loja 7 São Domingos</h3>
+      <p class="text-xs text-indigoDeep-muted mt-1 mb-5">Gere seu protocolo <span class="font-mono font-semibold text-indigoDeep">L7-XXXX</span> e envie pelo WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-indigoDeep-muted font-bold mb-1">Produto ou Kit *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-canvas-border text-indigoDeep text-sm focus:outline-none focus:border-coral">
+            <option value="Colar Dourado Minimalista">Colar Dourado Minimalista</option>
+            <option value="Kit Presente Bem-Estar">Kit Presente Bem-Estar</option>
+            <option value="Brincos Argola Resinada">Brincos Argola Resinada</option>
+            <option value="Vela Aromática Artesanal">Vela Aromática Artesanal</option>
+            <option value="Pulseira Elo Coração">Pulseira Elo Coração</option>
+            <option value="Caneca Decorativa Criativa">Caneca Decorativa Criativa</option>
+            <option value="Cesta Lembrança Especial">Cesta Lembrança Especial</option>
+            <option value="Porta-Joias Portátil">Porta-Joias Portátil</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label for="modalQty" class="block text-xs uppercase tracking-wider text-indigoDeep-muted font-bold mb-1">Qtd. *</label>
+            <input type="number" id="modalQty" min="1" value="1" class="w-full px-3 py-2.5 rounded-xl bg-canvas border border-canvas-border text-indigoDeep text-sm focus:outline-none focus:border-coral" />
+          </div>
+          <div class="col-span-2">
+            <label for="modalName" class="block text-xs uppercase tracking-wider text-indigoDeep-muted font-bold mb-1">Seu Nome *</label>
+            <input type="text" id="modalName" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-canvas-border text-indigoDeep text-sm focus:outline-none focus:border-coral" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs uppercase tracking-wider text-indigoDeep-muted font-bold mb-1">Observações (opcional)</label>
+          <textarea id="modalNotes" rows="2" placeholder="Ex: Embalagem para presente ou preferência de cor..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-canvas-border text-indigoDeep text-sm focus:outline-none focus:border-coral"></textarea>
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-coral hover:bg-coral-dark text-white font-semibold py-3 rounded-full transition shadow-coralGlow cursor-pointer">
+          Confirmar e Gerar Protocolo
+        </button>
+      </form>
+
+      <!-- Resultado com Protocolo -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-canvas border border-coral/35 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-lg font-bold text-indigoDeep">Reserva Gerada!</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-indigoDeep text-amber-300 font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-indigoDeep-muted bg-white p-3 rounded-xl border border-canvas-border leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-full border border-canvas-border bg-white hover:border-coral text-indigoDeep text-xs font-semibold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-full bg-indigoDeep hover:bg-indigoDeep-dark text-white text-xs font-semibold transition cursor-pointer">
+              Enviar pelo WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-coral font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5549991234567';
+    const FULL_ADDRESS = 'Rua Benjamin Constant, 1043 — Centro, São Domingos - SC, CEP 89835-000';
+
+    // Configura links diretos do WhatsApp
+    document.querySelectorAll('.js-wa-direct').forEach(el => {
+      el.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}`);
+    });
+
+    // Constrói link do Google Maps dinamicamente com encodeURIComponent
+    const mapsLinkBtn = document.getElementById('mapsLinkBtn');
+    if (mapsLinkBtn) {
+      mapsLinkBtn.setAttribute(
+        'href',
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FULL_ADDRESS)}`
+      );
+    }
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro do catálogo em tempo real
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-indigoDeep', 'text-white', 'font-semibold');
+          b.classList.add('text-indigoDeep-muted', 'font-medium');
+        });
+        btn.classList.add('bg-indigoDeep', 'text-white', 'font-semibold');
+        btn.classList.remove('text-indigoDeep-muted', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        catalogCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Reserva / Pedido
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Gerador de protocolo L7-XXXX
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = modalItemSelect.value;
+      const qty = Math.max(1, parseInt(document.getElementById('modalQty').value, 10) || 1);
+      const name = document.getElementById('modalName').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+
+      const protocol = 'L7-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `LOJA 7 SÃO DOMINGOS — RESERVA\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Item: ${item}\n` +
+        `Quantidade: ${qty}` +
+        (notes ? `\nObservações: ${notes}` : '');
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar pedido (document.execCommand para compatibilidade com iframe)
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar pelo WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Loja 7 São Domingos! Segue minha reserva:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Revelação suave ao rolar
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
